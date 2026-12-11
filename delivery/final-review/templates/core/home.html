@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero shell">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="status-dot"></span> کتابخانه‌ای برای صداها</span>
+    <h1>هر صدا،<br><em>دنیایی برای کشف.</em></h1>
+    <p>از موسیقی تا روایت و پادکست؛ آواخانه جایی است برای شنیدن و پیدا کردن صداهایی که دوستشان داری.</p>
+    <a class="hero-cta" href="#library">شروع شنیدن <span aria-hidden="true">←</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="sound-disc"><span></span></div>
+    <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-caption">FIND YOUR FREQUENCY <span>01 / 04</span></div>
+  </div>
+</section>
+<section id="library" class="library shell">
+  <div class="section-heading">
+    <div><span class="kicker">EXPLORE / اکتشاف</span><h2>صداهایی برای تو</h2></div>
+    <p>مرور تازه‌ترین آثار منتشرشده در آواخانه</p>
+  </div>
+  <form class="search-form" action="{% url 'core:home' %}#library" method="get" role="search">
+    <label class="sr-only" for="search-q">جستجو در آثار</label>
+    <input id="search-q" type="search" name="q" value="{{ query }}" maxlength="100" placeholder="نام آهنگ، پادکست یا منتشرکننده...">
+    {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+    <button type="submit">جستجو <span aria-hidden="true">↗</span></button>
+  </form>
+  <div class="category-filters" aria-label="دسته‌بندی آثار">
+    <a class="filter-pill {% if not selected_category %}active{% endif %}" href="{% url 'core:home' %}{% if query %}?q={{ query|urlencode }}{% endif %}#library">همه آثار</a>
+    {% for category in categories %}
+      <a class="filter-pill {% if selected_category == category.slug %}active{% endif %}" href="{% url 'core:home' %}?category={{ category.slug|urlencode }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}#library">{{ category.title }}</a>
+    {% endfor %}
+  </div>
+  {% if page.object_list %}
+  <div class="track-grid">
+    {% for track in page %}
+    <a class="track-card" href="{% url 'audio:detail' track.pk %}">
+      <div class="track-image">
+        {% if track.cover %}<img src="{% url 'api_track_cover' pk=track.pk %}" alt="کاور {{ track.title }}" loading="lazy">{% else %}<div class="no-cover" aria-hidden="true"><span>AVA</span></div>{% endif %}
+        <span class="play-symbol" aria-hidden="true">▶</span>
+      </div>
+      <div class="track-text"><span class="track-kind">{{ track.get_kind_display }}</span><h3>{{ track.title }}</h3><p>توسط {{ track.owner.username }}</p></div>
+    </a>
+    {% endfor %}
+  </div>
+  {% if page.has_other_pages %}
+  <nav class="pagination" aria-label="صفحه‌بندی آثار">
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&amp;q={{ query|urlencode }}&amp;category={{ selected_category|urlencode }}#library">صفحه قبل</a>{% endif %}
+    <span>صفحه {{ page.number }} از {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}&amp;q={{ query|urlencode }}&amp;category={{ selected_category|urlencode }}#library">صفحه بعد</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty-state"><span class="empty-symbol">♫</span><h3>هنوز صدایی در این بخش نیست.</h3><p>بعد از انتشار آثار از پنل مدیریت، اینجا نمایش داده می‌شوند.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

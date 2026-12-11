@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ track.title }} | آواخانه{% endblock %}
+{% block content %}
+<div class="shell detail-page">
+  <a class="back-link" href="{% url 'core:home' %}">→ بازگشت به کتابخانه</a>
+  <div class="detail-layout">
+    <div class="detail-cover">
+      {% if track.cover %}<img src="{% url 'api_track_cover' pk=track.pk %}" alt="کاور {{ track.title }}">{% else %}<div class="no-cover" aria-hidden="true"><span>AVA</span></div>{% endif %}
+    </div>
+    <div class="detail-info">
+      <span class="eyebrow"><span class="status-dot"></span> {{ track.get_kind_display }} / {{ track.category.title }}</span>
+      <h1>{{ track.title }}</h1>
+      <p class="creator">منتشرکننده: <strong>{{ track.owner.username }}</strong></p>
+      {% if track.description %}<p class="description">{{ track.description|linebreaksbr }}</p>{% endif %}
+      <div class="player-shell">
+        <div class="player-header"><span>حالا در حال پخش</span><span>AVAKHANE / AUDIO</span></div>
+        <audio controls preload="metadata" src="{% url 'api_track_stream' pk=track.pk %}" aria-label="پخش {{ track.title }}">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio>
+        <p>برای پخش و جابه‌جایی در فایل از کنترل‌های پخش استفاده کنید.</p>
+      </div>
+      <p class="published">منتشرشده در {{ track.created_at|date:"Y/m/d" }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

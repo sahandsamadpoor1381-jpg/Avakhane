@@ -1,0 +1,18 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.idea/
+.vscode/
+media/
+staticfiles/
+static/frontend/
+frontend/node_modules/
+frontend/dist/
+
+# Local backups contain private data; never commit or share these.
+backup-*.zip
+backups/
+*.dump

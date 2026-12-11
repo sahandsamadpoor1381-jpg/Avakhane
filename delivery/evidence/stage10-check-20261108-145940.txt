@@ -1,0 +1,74 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261108145940
+Username: WCWINDO-KGG8N2G\Windows
+RunAs User: WCWINDO-KGG8N2G\Windows
+Configuration Name: 
+Machine: WCWINDO-KGG8N2G (Microsoft Windows NT 10.0.22621.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "d:\Microsoft VS Code\8a7abeba6e\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 263072
+PSVersion: 5.1.22621.963
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.963
+BuildVersion: 10.0.22621.963
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+1/6 Django system check
+System check identified no issues (0 silenced).
+2/6 Verify pending migrations
+
+3/6 Django tests (requires PostgreSQL test-database privilege)
+Found 45 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 22.462s
+
+OK
+Destroying test database for alias 'default'...
+4/6 Read-only media audit
+AVAKHANEH DEMO AUDIT (read-only)
+OK React build: static/frontend/index.html
+Database counts: users=3, categories=3, tracks=7, published=6, drafts=1, podcast_series=1, playlists=2
+Media references: 13 unique paths; missing: 0
+Local media inventory: 13 files; unreferenced: 0 (informational, no files deleted)
+Demo audit passed. No missing referenced files found.
+5/6 JavaScript unit tests and build
+
+> avakhane-frontend@0.3.0 test
+> node --test tests/*.test.js
+
+✔ playback time handles invalid values and minute boundaries (1.6106ms)
+✔ duration is finite and positive (0.1954ms)
+✔ seeking stays within finite range (0.168ms)
+✔ queue ignores duplicates and non-playable items and preserves source order (2.5666ms)
+✔ next and previous respect queue boundaries and wrap only when requested (0.2452ms)
+✔ repeat labels describe the selected mode (0.2175ms)
+✔ removing a deleted track from the playback queue keeps other tracks in order (1.0927ms)
+✔ deleting a nonexistent track leaves the queue unchanged (0.283ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.8996
+
+vite v7.3.7 building client environment for production...
+✓ 66 modules transformed.
+../static/frontend/index.html                   0.51 kB │ gzip:   0.34 kB
+../static/frontend/assets/index-C3o1kgaE.css   99.14 kB │ gzip:  20.80 kB
+../static/frontend/assets/index-Dduv1CTY.js   343.02 kB │ gzip: 104.24 kB
+✓ built in 2.13s
+6/6 Confirm built React entrypoint
+PASS: Technical Stage 10 checks completed. Manual browser/offline tests remain required.
+Evidence log: D:\projects\avakhane-stage-01\delivery\evidence\stage10-check-20261108-145940.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261108150017
+**********************

@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}آواخانه | کشف و شنیدن{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوا</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="{% url 'core:home' %}" aria-label="آواخانه، صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>آواخانه</span>
+      </a>
+      <nav class="main-nav" aria-label="ناوبری اصلی">
+        <a href="{% url 'core:home' %}">کشف صداها</a>
+        <a href="{% url 'core:home' %}?category=music">موسیقی</a>
+        <a href="{% url 'core:home' %}?category=stories">روایت‌ها</a>
+      </nav>
+      <a class="admin-link" href="{% url 'admin:index' %}">پنل مدیریت <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer shell">
+    <span>آواخانه — پروژه دانشگاهی اشتراک‌گذاری صوت</span>
+    <span>نسخه آزمایشی • ۱۴۰۵</span>
+  </footer>
+</body>
+</html>
