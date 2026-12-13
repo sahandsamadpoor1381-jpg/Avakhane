@@ -16,3 +16,9 @@ frontend/dist/
 backup-*.zip
 backups/
 *.dump
+
+# Assistant and local tool configuration
+taste-skill/
+.agents/
+.claude/
+.taste-skill/
