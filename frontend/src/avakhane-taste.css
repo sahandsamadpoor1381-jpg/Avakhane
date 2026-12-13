@@ -1,0 +1,386 @@
+:root{
+  --taste-ink:#171821;
+  --taste-paper:#f4f1e8;
+  --taste-paper-strong:#fbfaf6;
+  --taste-signal:#e85a36;
+  --taste-blue:#3157d5;
+  --taste-blue-soft:#dbe3ff;
+  --taste-moss:#737a70;
+  --taste-line:#d8d4c8;
+  --taste-muted:#6d7068;
+}
+
+html[data-type="software"]{
+  --bg:#f4f1e8;
+  --surface:#fbfaf6;
+  --fg:#171821;
+  --muted:#6d7068;
+  --line:#d8d4c8;
+  --accent:#e85a36;
+  --accent2:#3157d5;
+  --sonic-bg:#f4f1e8;
+  --sonic-surface:#fbfaf6;
+  --sonic-surface-2:#eeece3;
+  --sonic-border:#d8d4c8;
+  --sonic-fg:#171821;
+  --sonic-muted:#6d7068;
+  --sonic-lime:#e85a36;
+  --sonic-amber:#3157d5;
+  --av-accent:#e85a36;
+  --av-fg:#171821;
+  --av-dim:#6d7068;
+  --av-border:#d8d4c8;
+  color-scheme:light;
+}
+html[data-type="software"] body{
+  background:
+    radial-gradient(circle at 84% 6%,rgba(49,87,213,.10),transparent 24rem),
+    radial-gradient(circle at 8% 46%,rgba(232,90,54,.07),transparent 20rem),
+    var(--bg)!important;
+  color:var(--fg)!important;
+}
+html[data-type="software"] ::selection{background:var(--accent)!important;color:#fff!important}
+
+/* Header and navigation */
+html[data-type="software"] .sonic-site-header{
+  margin:10px 14px 0!important;
+  background:rgba(250,249,244,.76)!important;
+  border:1px solid rgba(255,255,255,.86)!important;
+  border-radius:18px!important;
+  box-shadow:0 14px 40px rgba(39,43,54,.10),inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+html[data-type="software"] .sonic-header-shell{min-height:76px!important;height:76px!important}
+html[data-type="software"] .sonic-nav{background:rgba(255,255,255,.58)!important;border-color:var(--line)!important}
+html[data-type="software"] .sonic-nav-item{color:#74776f!important}
+html[data-type="software"] .sonic-nav-item small{color:#8a8d83!important}
+html[data-type="software"] .sonic-nav-item:hover{background:var(--taste-blue-soft)!important;color:var(--taste-blue)!important}
+html[data-type="software"] .sonic-nav-item.is-current{background:var(--taste-ink)!important;color:#fff!important;box-shadow:none!important}
+html[data-type="software"] .sonic-nav-item.is-current:after{background:var(--taste-signal)!important}
+html[data-type="software"] .sonic-header-cta,
+html[data-type="software"] .sonic-header-join,
+html[data-type="software"] .header-join,
+html[data-type="software"] .account-signup{
+  background:var(--taste-signal)!important;
+  border-color:var(--taste-signal)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+html[data-type="software"] .sonic-header-login,
+html[data-type="software"] .sonic-header-utility,
+html[data-type="software"] .sonic-menu-trigger,
+html[data-type="software"] .sonic-user-chip{
+  background:rgba(255,255,255,.66)!important;
+  border-color:var(--line)!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .sonic-menu-trigger{display:none!important}
+html[data-type="software"] .sonic-user-avatar{background:var(--taste-blue)!important;color:#fff!important}
+
+/* Account, creator and editor forms */
+html[data-type="software"] .form-page{background:transparent!important}
+html[data-type="software"] .form-panel,
+html[data-type="software"] .series-form,
+html[data-type="software"] .wide-panel{
+  background:rgba(251,250,246,.82)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 24px 70px rgba(47,49,58,.12),inset 0 1px 0 #fff!important;
+  backdrop-filter:blur(24px) saturate(130%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(130%)!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .form-panel h1,
+html[data-type="software"] .form-panel h2,
+html[data-type="software"] .series-form h1,
+html[data-type="software"] .series-form h2{color:var(--taste-ink)!important}
+html[data-type="software"] .form-intro,
+html[data-type="software"] .form-hint,
+html[data-type="software"] .form-switch{color:var(--taste-muted)!important}
+html[data-type="software"] .stack-form label,
+html[data-type="software"] .file-label{color:var(--taste-ink)!important}
+html[data-type="software"] .stack-form input:not([type=file]),
+html[data-type="software"] .stack-form textarea,
+html[data-type="software"] .stack-form select,
+html[data-type="software"] .playlist-create input,
+html[data-type="software"] .add-to-playlist select,
+html[data-type="software"] .add-to-playlist button,
+html[data-type="software"] .studio-toolbar input,
+html[data-type="software"] .studio-toolbar select{
+  background:rgba(255,255,255,.88)!important;
+  border:1px solid var(--line)!important;
+  color:var(--taste-ink)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+html[data-type="software"] .stack-form input::placeholder,
+html[data-type="software"] .search-form input::placeholder,
+html[data-type="software"] .stack-form textarea::placeholder{color:#9b9b92!important}
+html[data-type="software"] .stack-form input:focus,
+html[data-type="software"] .stack-form textarea:focus,
+html[data-type="software"] .stack-form select:focus,
+html[data-type="software"] .studio-toolbar input:focus,
+html[data-type="software"] .studio-toolbar select:focus{
+  border-color:var(--taste-blue)!important;
+  outline:3px solid rgba(49,87,213,.12)!important;
+}
+html[data-type="software"] .primary-action,
+html[data-type="software"] .hero-cta,
+html[data-type="software"] .search-form button,
+html[data-type="software"] .track-card .play-symbol,
+html[data-type="software"] .sonic-header-cta,
+html[data-type="software"] .creator-primary-cta,
+html[data-type="software"] .retry{
+  background:var(--taste-signal)!important;
+  border:1px solid var(--taste-signal)!important;
+  color:#fff!important;
+}
+html[data-type="software"] .secondary-action,
+html[data-type="software"] .creator-secondary-cta,
+html[data-type="software"] .studio-outline{
+  background:rgba(255,255,255,.72)!important;
+  border:1px solid var(--line)!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .form-switch a,
+html[data-type="software"] .series-inline-link,
+html[data-type="software"] .back-link,
+html[data-type="software"] .creator-edit-entry,
+html[data-type="software"] .studio-actions a{color:var(--taste-blue)!important}
+html[data-type="software"] .form-error{background:#fff0eb!important;border-color:#e8b0a1!important;color:#9d3e27!important}
+html[data-type="software"] .form-success{background:#edf3ff!important;border-color:#cbd7ff!important;color:#3157d5!important}
+
+/* Discovery, cards and detail surfaces */
+html[data-type="software"] .track-card,
+html[data-type="software"] .series-card,
+html[data-type="software"] .podcast-hero,
+html[data-type="software"] .podcast-empty,
+html[data-type="software"] .studio-card,
+html[data-type="software"] .playlist-tab,
+html[data-type="software"] .creator-metrics,
+html[data-type="software"] .creator-track-table,
+html[data-type="software"] .creator-side,
+html[data-type="software"] .detail-cover,
+html[data-type="software"] .detail-info,
+html[data-type="software"] .podcast-series-card{
+  background:rgba(251,250,246,.76)!important;
+  border-color:var(--line)!important;
+  color:var(--taste-ink)!important;
+  box-shadow:0 12px 35px rgba(47,49,58,.08),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
+html[data-type="software"] .track-card .track-text h3,
+html[data-type="software"] .series-card h2,
+html[data-type="software"] .series-card h3,
+html[data-type="software"] .podcast-empty h2,
+html[data-type="software"] .detail-info h1,
+html[data-type="software"] .creator-heading h1,
+html[data-type="software"] .creator-section-head h2,
+html[data-type="software"] .creator-entry-title strong,
+html[data-type="software"] .studio-card h2{color:var(--taste-ink)!important}
+html[data-type="software"] .track-card .track-text p,
+html[data-type="software"] .series-card p,
+html[data-type="software"] .podcast-empty p,
+html[data-type="software"] .description,
+html[data-type="software"] .creator,
+html[data-type="software"] .published,
+html[data-type="software"] .studio-card p{color:var(--taste-muted)!important}
+html[data-type="software"] .track-card .track-kind,
+html[data-type="software"] .series-meta,
+html[data-type="software"] .podcast-series-view{color:var(--taste-blue)!important}
+html[data-type="software"] .like-control{background:rgba(255,255,255,.72)!important;border-color:var(--line)!important;color:var(--taste-ink)!important}
+html[data-type="software"] .like-control.is-liked{background:var(--taste-signal)!important;border-color:var(--taste-signal)!important;color:#fff!important}
+
+/* Dark listening console remains the contrast surface */
+html[data-type="software"] .sonic-dock,
+html[data-type="software"] .queue-panel,
+html[data-type="software"] .sonic-queue-sheet,
+html[data-type="software"] .av-dock,
+html[data-type="software"] .av-queue-panel{
+  background:rgba(24,25,33,.82)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  color:#f5f6f1!important;
+  box-shadow:0 24px 70px rgba(20,22,18,.32),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+html[data-type="software"] .sonic-main-play,
+html[data-type="software"] .av-play,
+html[data-type="software"] .sonic-repeat-option.is-selected,
+html[data-type="software"] .sonic-queue-toggle.is-open{
+  background:var(--taste-signal)!important;
+  border-color:var(--taste-signal)!important;
+  color:#fff!important;
+}
+html[data-type="software"] .sonic-progress,
+html[data-type="software"] .sonic-volume-range,
+html[data-type="software"] .av-timeline input,
+html[data-type="software"] .av-volume input{
+  background:linear-gradient(90deg,var(--taste-signal) 0 var(--sonic-progress, var(--progress, 0%)),#626773 var(--sonic-progress, var(--progress, 0%)),#626773 100%)!important;
+}
+
+/* Footer */
+html[data-type="software"] .site-footer{border-top-color:var(--line)!important;color:var(--taste-muted)!important}
+
+@media(max-width:900px){
+  html[data-type="software"] .sonic-site-header{margin:7px 8px 0!important;border-radius:14px!important}
+  html[data-type="software"] .sonic-nav{display:none!important}
+  html[data-type="software"] .sonic-menu-trigger{display:inline-flex!important}
+}
+@media(max-width:650px){
+  html[data-type="software"] .sonic-header-shell{height:68px!important;min-height:68px!important}
+  html[data-type="software"] .sonic-mobile-menu{background:rgba(251,250,246,.94)!important;border:1px solid var(--line)!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important}
+  html[data-type="software"] .sonic-mobile-menu-inner{color:var(--taste-ink)!important}
+  html[data-type="software"] .sonic-mobile-menu a,
+  html[data-type="software"] .sonic-mobile-menu button{background:rgba(255,255,255,.74)!important;border-color:var(--line)!important;color:var(--taste-ink)!important}
+  html[data-type="software"] .form-panel{margin-inline:0!important;padding:24px!important}
+}
+
+/* Legacy palette normalization — no green/lime remains anywhere */
+html[data-type="software"] .sonic-logo-sign{background:var(--taste-ink)!important;border:0!important}
+html[data-type="software"] .sonic-logo-sign i{background:#aebfee!important}
+html[data-type="software"] .sonic-logo-sign i:nth-child(2),
+html[data-type="software"] .sonic-logo-sign i:nth-child(4){background:var(--taste-signal)!important}
+html[data-type="software"] .sonic-logo-sign i:nth-child(3){background:var(--taste-paper)!important}
+html[data-type="software"] .sonic-logo-type strong{color:var(--taste-ink)!important}
+html[data-type="software"] .sonic-logo-type small,
+html[data-type="software"] .sonic-header-listening{color:#777a72!important}
+html[data-type="software"] .sonic-header-separator{background:var(--line)!important}
+
+/* Normalize every legacy panel and control, including creator/studio pages */
+html[data-type="software"] .studio-page,
+html[data-type="software"] .state-page,
+html[data-type="software"] .detail-page,
+html[data-type="software"] .podcast-discovery,
+html[data-type="software"] .creator-studio,
+html[data-type="software"] .form-page,
+html[data-type="software"] .playlist-layout,
+html[data-type="software"] .studio-redesign{
+  background:transparent!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .studio-stat,
+html[data-type="software"] .studio-stat-new,
+html[data-type="software"] .studio-track-list,
+html[data-type="software"] .studio-track-row,
+html[data-type="software"] .studio-toolbar,
+html[data-type="software"] .studio-filterbar,
+html[data-type="software"] .studio-side-card,
+html[data-type="software"] .creator-record-card,
+html[data-type="software"] .creator-metrics,
+html[data-type="software"] .creator-latest-card,
+html[data-type="software"] .creator-filterbar,
+html[data-type="software"] .creator-side,
+html[data-type="software"] .creator-track-table,
+html[data-type="software"] .player-shell,
+html[data-type="software"] .queue-panel,
+html[data-type="software"] .queue-panel,
+html[data-type="software"] .playlist-sidebar,
+html[data-type="software"] .playlist-content{
+  background:rgba(251,250,246,.82)!important;
+  border-color:var(--line)!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .studio-track-row:hover,
+html[data-type="software"] .creator-track-entry:hover,
+html[data-type="software"] .playlist-tab:hover,
+html[data-type="software"] .queue-item:hover{background:rgba(219,227,255,.48)!important}
+html[data-type="software"] .playlist-tab.active,
+html[data-type="software"] .creator-status-tabs button.is-active,
+html[data-type="software"] .creator-status,
+html[data-type="software"] .state-pill.published{
+  background:var(--taste-blue-soft)!important;
+  border-color:#b9c6f2!important;
+  color:#2749af!important;
+}
+html[data-type="software"] .creator-status.is-draft,
+html[data-type="software"] .state-pill,
+html[data-type="software"] .studio-kind,
+html[data-type="software"] .kicker,
+html[data-type="software"] .eyebrow,
+html[data-type="software"] .media-type{
+  color:var(--taste-blue)!important;
+}
+html[data-type="software"] .creator-primary-cta,
+html[data-type="software"] .creator-latest-play,
+html[data-type="software"] .creator-play-entry,
+html[data-type="software"] .studio-row-play,
+html[data-type="software"] .primary-action,
+html[data-type="software"] .detail-play,
+html[data-type="software"] .sonic-detail-action{
+  background:var(--taste-signal)!important;
+  border-color:var(--taste-signal)!important;
+  color:#fff!important;
+}
+html[data-type="software"] .creator-secondary-cta,
+html[data-type="software"] .creator-side-action,
+html[data-type="software"] .creator-entry-actions>a,
+html[data-type="software"] .creator-entry-actions>button,
+html[data-type="software"] .studio-row-actions>a,
+html[data-type="software"] .studio-row-actions>button,
+html[data-type="software"] .secondary-action,
+html[data-type="software"] .studio-outline{
+  background:rgba(255,255,255,.72)!important;
+  border-color:var(--line)!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .creator-metric,
+html[data-type="software"] .studio-stat-new,
+html[data-type="software"] .studio-side-card,
+html[data-type="software"] .studio-tip,
+html[data-type="software"] .creator-side-note,
+html[data-type="software"] .creator-empty,
+html[data-type="software"] .studio-list-empty,
+html[data-type="software"] .podcast-empty{
+  background:rgba(251,250,246,.86)!important;
+  border-color:var(--line)!important;
+  color:var(--taste-ink)!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+html[data-type="software"] .creator-metric-icon,
+html[data-type="software"] .studio-stat-icon,
+html[data-type="software"] .quick-icon,
+html[data-type="software"] .studio-empty-icon,
+html[data-type="software"] .podcast-empty-icon,
+html[data-type="software"] .creator-side-icon,
+html[data-type="software"] .sonic-artwork,
+html[data-type="software"] .creator-artwork,
+html[data-type="software"] .studio-row-cover,
+html[data-type="software"] .podcast-series-art,
+html[data-type="software"] .no-cover{
+  background:var(--taste-blue-soft)!important;
+  border-color:#bec9ef!important;
+  color:var(--taste-blue)!important;
+}
+html[data-type="software"] .studio-row-main h3,
+html[data-type="software"] .creator-metric-body strong,
+html[data-type="software"] .creator-metric-body>span,
+html[data-type="software"] .studio-stat-new strong,
+html[data-type="software"] .studio-heading h1,
+html[data-type="software"] .playlist-title h2,
+html[data-type="software"] .creator-latest-info strong,
+html[data-type="software"] .series-detail-heading h1,
+html[data-type="software"] .creator-section-head h2,
+html[data-type="software"] .creator-side-heading h3{color:var(--taste-ink)!important}
+html[data-type="software"] .studio-row-meta,
+html[data-type="software"] .creator-metric-body small,
+html[data-type="software"] .creator-latest-info span,
+html[data-type="software"] .studio-context,
+html[data-type="software"] .studio-side-card small,
+html[data-type="software"] .creator-section-head p,
+html[data-type="software"] .series-detail-heading p,
+html[data-type="software"] .studio-tip p,
+html[data-type="software"] .creator-side-note p{color:var(--taste-muted)!important}
+html[data-type="software"] .file-dropzone,
+html[data-type="software"] .creator-search,
+html[data-type="software"] .podcast-search-new,
+html[data-type="software"] .search-form,
+html[data-type="software"] .studio-toolbar-new,
+html[data-type="software"] .studio-toolbar-new select,
+html[data-type="software"] .podcast-search-new input{
+  background:rgba(255,255,255,.78)!important;
+  border-color:var(--line)!important;
+  color:var(--taste-ink)!important;
+}
+html[data-type="software"] .podcast-count,
+html[data-type="software"] .creator-count,
+html[data-type="software"] .state-pill,
+html[data-type="software"] .studio-kind{background:var(--taste-blue-soft)!important;color:#2749af!important;border-color:#bec9ef!important}
+html[data-type="software"] .studio-row-delete:hover,
+html[data-type="software"] .creator-delete-entry:hover{background:#fff0eb!important;border-color:#e7a897!important;color:#9d3e27!important}
+html[data-type="software"] .form-error{background:#fff0eb!important;border-color:#e8b0a1!important;color:#9d3e27!important}
+html[data-type="software"] .form-success{background:var(--taste-blue-soft)!important;border-color:#bec9ef!important;color:#2749af!important}
